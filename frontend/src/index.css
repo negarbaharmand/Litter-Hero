@@ -353,6 +353,11 @@ html {
   }
 }
 
+/* Dark map: invert the OSM tiles and turn the hue back so water stays blue and parks stay green. */
+.map-tiles-dark {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
 /* ── Badge celebration modal animations ──────────────────────── */
 @keyframes cel-fade-in  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cel-fade-out { from { opacity: 1; } to { opacity: 0; } }

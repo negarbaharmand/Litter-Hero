@@ -66,17 +66,12 @@ export default function ReportMap({
         style={{ height: '100%', width: '100%' }}
       >
         <MapFlyTo target={flyTo} />
+        {/* CARTO's dark tiles now need an API key, so dark mode darkens the OSM tiles with CSS instead. */}
         <TileLayer
-          attribution={
-            theme === 'dark'
-              ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-              : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          }
-          url={
-            theme === 'dark'
-              ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-              : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-          }
+          key={theme}
+          className={theme === 'dark' ? 'map-tiles-dark' : undefined}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {reports
           ?.filter((report): report is Report & { latitude: number; longitude: number } =>

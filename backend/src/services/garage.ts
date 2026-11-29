@@ -57,6 +57,8 @@ export async function uploadImageToGarage(
     })
   );
 
-  // Garage serves objects at: <endpoint>/<bucket>/<key>
-  return `${endpoint}/${bucket}/${objectKey}`;
+  // Path-style object URL. S3_PUBLIC_URL is the host the browser can reach
+  // (for example localhost) when the API talks to storage on the Docker network.
+  const publicBase = (process.env.S3_PUBLIC_URL ?? endpoint).replace(/\/$/, '');
+  return `${publicBase}/${bucket}/${objectKey}`;
 }
