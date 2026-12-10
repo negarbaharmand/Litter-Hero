@@ -12,8 +12,8 @@ Litter Hero is a community-driven web application for reporting litter and verif
 
 | Resource                   | URL                                                                          |
 | -------------------------- | ---------------------------------------------------------------------------- |
-| **Live demo**              | https://YOUR-DOMAIN _(replace after deploying, see [Deployment](#deployment))_ |
-| **Swagger UI**             | https://YOUR-DOMAIN/api-docs                                                 |
+| **Live demo**              | https://litterhero.club                                                      |
+| **Swagger UI**             | https://litterhero.club/api-docs                                             |
 | **GitHub repository**      | [github.com/negarbaharmand/Litter-Hero](https://github.com/negarbaharmand/Litter-Hero) |
 | **Demo video (repo file)** | [`demo/litter-hero-demo.mp4`](./demo/litter-hero-demo.mp4)                   |
 
