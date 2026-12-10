@@ -1,0 +1,29 @@
+# Routes requests inside the Litter Hero stack. Used by both deployments:
+#
+#   docker-compose.prod.yml    SITE_ADDRESS=your-domain  Caddy is the public entry
+#                              point and gets HTTPS certificates from Let's Encrypt.
+#   docker-compose.coolify.yml SITE_ADDRESS=:80          Coolify's proxy handles
+#                              HTTPS and forwards plain HTTP to this Caddy.
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# REST API and Swagger docs -> Express backend
+	handle /api/* {
+		reverse_proxy backend:3000
+	}
+	handle /api-docs* {
+		reverse_proxy backend:3000
+	}
+
+	# Uploaded photos -> MinIO. The /storage prefix is stripped, so
+	# /storage/reports/reports/abc.jpg is served from bucket "reports".
+	handle_path /storage/* {
+		reverse_proxy minio:9000
+	}
+
+	# Everything else -> React app served by Nginx
+	handle {
+		reverse_proxy frontend:8080
+	}
+}
